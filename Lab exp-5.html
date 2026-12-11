@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Course Enrollment</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #222222;
+      font-size: 20px;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    select {
+      padding: 5px;
+      margin-left: 8px;
+    }
+
+    .output {
+      margin-top: 20px;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Online Course Enrollment</h2>
+
+  <label for="dept">Select Department:</label>
+  <select id="dept" onchange="showDetails()">
+    <option value="CSE">CSE</option>
+    <option value="IT">IT</option>
+  </select>
+
+  <div class="output" id="result"></div>
+
+  <script>
+    const enrollments = [
+      { studentName: "Arun", rollNumber: "101", courseName: "JavaScript", department: "CSE", status: "Enrolled" },
+      { studentName: "Priya", rollNumber: "102", courseName: "React JS", department: "CSE", status: "Enrolled" },
+      { studentName: "Kumar", rollNumber: "103", courseName: "JavaScript", department: "CSE", status: "Pending" },
+      { studentName: "Divya", rollNumber: "104", courseName: "Python", department: "IT", status: "Enrolled" },
+      { studentName: "Ravi", rollNumber: "105", courseName: "Python", department: "IT", status: "Enrolled" }
+    ];
+
+    function showDetails() {
+      const dept = document.getElementById("dept").value;
+      const course = dept === "CSE" ? "JavaScript" : "Python";
+
+      const deptStudents = enrollments.filter(function(s) {
+        return s.department === dept;
+      });
+
+      const allNames = deptStudents.map(function(s) {
+        return s.studentName;
+      });
+
+      const courseStudents = deptStudents.filter(function(s) {
+        return s.courseName === course;
+      });
+
+      const courseNames = courseStudents.map(function(s) {
+        return s.studentName;
+      });
+
+      const enrolledCount = courseStudents.reduce(function(total, s) {
+        return s.status === "Enrolled" ? total + 1 : total;
+      }, 0);
+
+      document.getElementById("result").innerHTML =
+        "Selected Department: " + dept + "<br>" +
+        "Students: " + allNames.join(", ") + "<br>" +
+        course + " Students: " + courseNames.join(", ") + "<br>" +
+        "Total Enrolled in " + course + ": " + enrolledCount;
+    }
+
+    showDetails();
+  </script>
+
+</body>
+</html>
